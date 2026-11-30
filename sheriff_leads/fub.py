@@ -18,7 +18,7 @@ class FUBError(Exception):
 
 
 class FUB:
-    def __init__(self, api_key: str | None = None, system: str = "Procilium-SheriffSale",
+    def __init__(self, api_key: str | None = None, system: str = "SheriffSaleLeads",
                  system_key: str | None = None):
         self.auth = (api_key or os.environ["FUB_API_KEY"], "")
         self.headers = {"X-System": system, "Content-Type": "application/json"}
@@ -89,7 +89,7 @@ class FakeFUB(FUB):
     Used by `main.py --fake-fub` so the dedupe path can be shown on camera without a key."""
 
     def __init__(self):
-        self.headers = {"X-System": "Procilium-SheriffSale (fake)"}
+        self.headers = {"X-System": "SheriffSaleLeads (fake)"}
         self._next = 1000
         self._by_case: dict[str, dict] = {}
 
